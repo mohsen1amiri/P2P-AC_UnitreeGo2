@@ -12,13 +12,13 @@
 #SBATCH --signal=B:USR1@900
 #SBATCH --requeue
 #SBATCH --open-mode=append
-#SBATCH --output=/nobackup/proj/disk/naiss2024-22-1645/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC/p2pac_campaign/logs/persistent_gate_v1/alireza/%A_%a.out
-#SBATCH --error=/nobackup/proj/disk/naiss2024-22-1645/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC/p2pac_campaign/logs/persistent_gate_v1/alireza/%A_%a.err
+#SBATCH --output=/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC/p2pac_campaign/logs/persistent_gate_v1/alireza/%A_%a.out
+#SBATCH --error=/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC/p2pac_campaign/logs/persistent_gate_v1/alireza/%A_%a.err
 
 set -euo pipefail
 
 ORIGINAL="/nobackup/proj/disk/naiss2024-22-1645/personal/mohsena/P2P-AC_UnitreeGo2/P2P-AC"
-CAMPAIGN="/nobackup/proj/disk/naiss2024-22-1645/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC"
+CAMPAIGN="/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_UnitreeGo2_gated_v1/P2P-AC"
 
 cd "$CAMPAIGN"
 
