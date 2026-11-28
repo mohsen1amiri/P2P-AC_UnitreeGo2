@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=p2pac-v1-alireza
-#SBATCH --account=naiss2026-4-635-gpu
+#SBATCH --account=naiss2026-4-2061-gpu
 #SBATCH --partition=gpu
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -33,7 +33,7 @@ source scripts/container.sh
 
 echo "========== P2P-AC CAMPAIGN =========="
 echo "Resource: alireza"
-echo "Account: naiss2026-4-635-gpu"
+echo "Account: naiss2026-4-2061-gpu"
 echo "Job: $SLURM_JOB_ID"
 echo "Group: $SLURM_ARRAY_TASK_ID"
 echo "Node: $(hostname)"
