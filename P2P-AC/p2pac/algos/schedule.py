@@ -1,4 +1,9 @@
-"""Phases and removal schedule of P2P-AC (Sec. V-A, V-D, Eq. (17)).
+"""Legacy removal and persistent-guidance schedules of P2P-AC.
+
+The schedule below describes legacy decaying imitation.
+With persistent guidance, kappa remains equal to kappa0.
+Phase 2 then denotes mature actor-controlled training, not
+complete removal of planner labels.
 
 ``t`` is the number of environment steps taken so far (``num_timesteps`` of Stable-Baselines3), i.e. the
 index of the transition being collected (Algorithm 1, line 2).
@@ -36,6 +41,7 @@ class P2PConfig:
 
     advantage_gate: bool = False
     gate_tau: float = 1.0
+    persistent_imitation: bool = False
 
     def __post_init__(self) -> None:
         if not (0 < self.gate_tau < float("inf")):
@@ -57,12 +63,17 @@ class P2PConfig:
     # ------------------------------------------------------------------------------------------
     @property
     def t_r(self) -> int:
-        """Removal time T_r = T_p + T_d."""
+        """Legacy removal or persistent-guidance maturity time."""
         return self.t_p + self.t_d
 
+    @property
+    def persistent_guidance(self) -> bool:
+        """Whether imitation continues after the initial phases."""
+        return self.advantage_gate or self.persistent_imitation
+
     def kappa(self, t: int) -> float:
-        """Imitation weight kappa_t of Eq. (17)."""
-        if self.advantage_gate:
+        """Persistent or legacy decaying imitation weight."""
+        if self.persistent_guidance:
             return self.kappa0
         if t < self.t_p:
             return self.kappa0
@@ -71,7 +82,7 @@ class P2PConfig:
         return 0.0
 
     def phase(self, t: int) -> int:
-        """0 = planner phase, 1 = transition phase, 2 = AC phase."""
+        """0 = initial phase, 1 = transition, 2 = mature actor phase."""
         if t < self.t_p:
             return 0
         if t < self.t_r:

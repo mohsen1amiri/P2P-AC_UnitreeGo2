@@ -267,10 +267,12 @@ class RunCallback(BaseCallback):
         if not self.state["tr_done"] and t >= p.t_r:
             self.state["tr_done"] = True
             after = int(getattr(self.model, "n_planner_queries_after_removal", 0))
-            event_name = (
-                "advantage_gate_activated"
-                if p.advantage_gate else "planner_removed"
-            )
+            if p.advantage_gate:
+                event_name = "advantage_gate_activated"
+            elif p.persistent_imitation:
+                event_name = "persistent_imitation_mature"
+            else:
+                event_name = "planner_removed"
             self.run.event(event_name, step=t, kappa=p.kappa(t), queries_after_removal=after,
                            total_planner_queries=int(getattr(self.model, "n_planner_queries", 0)))
             if after != 0:

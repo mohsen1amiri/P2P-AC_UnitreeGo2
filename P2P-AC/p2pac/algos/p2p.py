@@ -135,7 +135,7 @@ class PlannerToPolicyMixin:
         if self.p2p.queries_planner(t):
             if self._planners is None:
                 raise RuntimeError("planner required at t=%d but not attached" % t)
-            if t >= self.p2p.t_r and not self.p2p.advantage_gate:
+            if t >= self.p2p.t_r and not self.p2p.persistent_guidance:
                 self.n_planner_queries_after_removal += 1
             obs = self._last_obs  # type: ignore[attr-defined]
             u_dag = np.zeros((n_envs, p), dtype=np.float64)
@@ -347,6 +347,10 @@ class P2PSAC(PlannerToPolicyMixin, SAC):
                 else:
                     imitation = (mask * ell).mean()
 
+                    if self.p2p.persistent_imitation:
+                        extra["advantage_gate_mean"] = 1.0
+                        extra["effective_imitation_weight"] = kappa
+
                 actor_loss = actor_loss + kappa * imitation
                 extra["imitation_loss"] = float(imitation.item())
                 extra["imitation_loss_on_labelled"] = float((ell * mask).sum().item() / max(float(mask.sum().item()), 1.0))
@@ -427,9 +431,60 @@ def _td3_train(self, gradient_steps: int, batch_size: int) -> None:
             actor_losses.append(actor_loss.item())
             if use_imitation:
                 ell = self._imitation_loss(replay_data, pre, pi_action)
-                imitation = (replay_data.planner_mask * ell).mean()
-                actor_loss = actor_loss + kappa * imitation
                 mask = replay_data.planner_mask
+
+                if self.p2p.advantage_gate:
+                    with th.no_grad():
+                        gate = th.ones_like(mask)
+                        n_labelled = max(mask.sum().item(), 1.0)
+
+                        if t >= self.p2p.t_r:
+                            planner_q = th.cat(
+                                self.critic(
+                                    replay_data.observations,
+                                    replay_data.planner_actions,
+                                ),
+                                dim=1,
+                            ).min(dim=1, keepdim=True).values
+
+                            policy_q = th.cat(
+                                self.critic(
+                                    replay_data.observations,
+                                    pi_action.detach(),
+                                ),
+                                dim=1,
+                            ).min(dim=1, keepdim=True).values
+
+                            advantage = planner_q - policy_q
+
+                            gate = th.sigmoid(
+                                advantage / self.p2p.gate_tau
+                            )
+
+                            extra["planner_advantage_mean"] = float(
+                                (advantage * mask).sum().item()
+                                / n_labelled
+                            )
+
+                        extra["advantage_gate_mean"] = float(
+                            (gate * mask).sum().item()
+                            / n_labelled
+                        )
+
+                        extra["effective_imitation_weight"] = (
+                            kappa * extra["advantage_gate_mean"]
+                        )
+
+                    imitation = (mask * gate * ell).mean()
+
+                else:
+                    imitation = (mask * ell).mean()
+
+                    if self.p2p.persistent_imitation:
+                        extra["advantage_gate_mean"] = 1.0
+                        extra["effective_imitation_weight"] = kappa
+
+                actor_loss = actor_loss + kappa * imitation
                 extra["imitation_loss"] = float(imitation.item())
                 extra["imitation_loss_on_labelled"] = float((ell * mask).sum().item() / max(float(mask.sum().item()), 1.0))
                 extra["logit_abs_mean"] = float(pre.detach().abs().mean().item())

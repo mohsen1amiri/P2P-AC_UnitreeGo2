@@ -31,6 +31,9 @@ def p2p_config_from_args(args) -> P2PConfig:
         label_noise_std=label_noise,
         advantage_gate=getattr(args, "advantage_gate", False),
         gate_tau=getattr(args, "gate_tau", 1.0),
+        persistent_imitation=getattr(
+            args, "persistent_imitation", False
+        ),
     )
 
 

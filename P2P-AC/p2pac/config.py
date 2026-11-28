@@ -168,7 +168,9 @@ OPTIONS: list[Option] = [
        int, symbol="T_d"),
     _O("kappa0", 10.0, "P2P-AC", "Initial imitation weight (constant until T_p).", float, paper="Sec. VI-B", symbol="kappa_0"),
     _O("advantage_gate", False, "P2P-AC",
-       "Persistent advantage-gated SAC imitation.", "bool"),
+       "Persistent advantage-gated actor-critic imitation.", "bool"),
+    _O("persistent_imitation", False, "P2P-AC",
+       "Maintain imitation without requiring an advantage gate.", "bool"),
     _O("gate_tau", 1.0, "P2P-AC",
        "Soft-advantage sigmoid temperature.", float),
     _O("execute_planner", True, "P2P-AC", "The planner chooses the executed actions for t < T_p "
@@ -371,11 +373,16 @@ def resolve(ns: argparse.Namespace) -> argparse.Namespace:
 def validate(c: argparse.Namespace) -> None:
     """Reject inconsistent settings (fail fast, before any simulator is launched)."""
     errors = []
+    if c.advantage_gate or c.persistent_imitation:
+        if c.method != "p2p" or c.algo not in ("sac", "td3", "ddpg"):
+            errors.append(
+                "Persistent guidance requires P2P-SAC, TD3 or DDPG"
+            )
+        if not (0 < c.kappa0 < float("inf")):
+            errors.append(
+                "Persistent guidance requires finite positive kappa0"
+            )
     if c.advantage_gate:
-        if c.method != "p2p" or c.algo != "sac":
-            errors.append("Advantage gate requires P2P-SAC")
-        if c.kappa0 <= 0:
-            errors.append("Advantage gate requires positive kappa0")
         if not (0 < c.gate_tau < float("inf")):
             errors.append("gate_tau must be finite and positive")
     if c.method in ("p2p", "accel", "planner") and c.planner == "none":
