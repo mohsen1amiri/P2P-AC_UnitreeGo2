@@ -1,0 +1,265 @@
+{
+  "mohsen": [
+    {
+      "array_task": 0,
+      "configuration_id": "A1",
+      "variant": "A1_default",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 1,
+      "configuration_id": "B1",
+      "variant": "B1_persistent_10",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 2,
+      "configuration_id": "B2",
+      "variant": "B2_persistent_5",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 3,
+      "configuration_id": "B3",
+      "variant": "B3_single_buffer",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 4,
+      "configuration_id": "B4",
+      "variant": "B4_action_imitation",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sindri": [
+    {
+      "array_task": 0,
+      "configuration_id": "A2",
+      "variant": "A2_default",
+      "algorithm": "td3",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 1,
+      "configuration_id": "B5",
+      "variant": "B5_no_planner_execution",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 2,
+      "configuration_id": "C1",
+      "variant": "C1_tp_10k",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 3,
+      "configuration_id": "C2",
+      "variant": "C2_tp_50k",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 4,
+      "configuration_id": "C3",
+      "variant": "C3_tp_300k",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "venktesh": [
+    {
+      "array_task": 0,
+      "configuration_id": "A3",
+      "variant": "A3_default",
+      "algorithm": "ddpg",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 1,
+      "configuration_id": "C4",
+      "variant": "C4_tp_1m",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 2,
+      "configuration_id": "F1",
+      "variant": "F1_budget_1ms",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 3,
+      "configuration_id": "F2",
+      "variant": "F2_budget_5ms",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 4,
+      "configuration_id": "F3",
+      "variant": "F3_budget_15ms",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "alireza": [
+    {
+      "array_task": 0,
+      "configuration_id": "D1",
+      "variant": "D1_kappa_1",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 1,
+      "configuration_id": "D2",
+      "variant": "D2_kappa_5",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 2,
+      "configuration_id": "D3",
+      "variant": "D3_kappa_20",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 3,
+      "configuration_id": "E1",
+      "variant": "E1_replay_0",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "kamiak": [
+    {
+      "array_task": 0,
+      "configuration_id": "E2",
+      "variant": "E2_replay_025",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 1,
+      "configuration_id": "E3",
+      "variant": "E3_replay_075",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 2,
+      "configuration_id": "G1",
+      "variant": "G1_gate_tau_05",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "array_task": 3,
+      "configuration_id": "G2",
+      "variant": "G2_gate_tau_2",
+      "algorithm": "sac",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}
