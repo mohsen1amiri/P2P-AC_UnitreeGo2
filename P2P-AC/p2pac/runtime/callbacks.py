@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 import os
+import time
 from typing import Any, Callable, Optional
 
 import numpy as np
@@ -74,6 +75,7 @@ class RunCallback(BaseCallback):
             "last_eval_t": s.get("last_eval_t"),
         }
         self._stop_requested = False
+        self._stop_poll_at = 0.0
         self._stop_now = False
         self.preempted = False
         self._at_boundary = True
@@ -197,6 +199,28 @@ class RunCallback(BaseCallback):
 
     # ------------------------------------------------------------------------------------------
     def _on_rollout_start(self) -> None:
+        # Cooperative stop requests avoid sending signals
+        # directly to the simulator's Python process.
+        stop_file = getattr(self.cfg, "stop_file", None)
+
+        if stop_file and not self._stop_requested:
+
+            now = time.monotonic()
+
+            if now >= self._stop_poll_at:
+
+                self._stop_poll_at = now + 1.0
+
+                if os.path.isfile(stop_file):
+
+                    print(
+                        "[p2pac] cooperative stop requested: "
+                        + stop_file,
+                        flush=True,
+                    )
+
+                    self.request_stop()
+
         t = int(self.model.num_timesteps)
         self._flush_learner(t)
         self._phase_events(t)

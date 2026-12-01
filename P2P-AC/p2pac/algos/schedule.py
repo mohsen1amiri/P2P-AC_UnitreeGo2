@@ -43,7 +43,35 @@ class P2PConfig:
     gate_tau: float = 1.0
     persistent_imitation: bool = False
 
+    actor_objective: str = "hybrid"
+    grad_diag_every: int = 0
+
     def __post_init__(self) -> None:
+
+        if self.grad_diag_every < 0:
+            raise ValueError(
+                "grad_diag_every must be non-negative"
+            )
+
+        if self.actor_objective not in (
+            "hybrid", "imitation_only"
+        ):
+            raise ValueError("Invalid actor_objective")
+
+        if self.actor_objective == "imitation_only":
+            if (
+                self.advantage_gate
+                or not self.persistent_imitation
+                or self.kappa0 != 1.0
+                or self.imitation_space != "logit"
+                or self.label_noise_std != 0.0
+            ):
+                raise ValueError(
+                    "Imitation-only mode requires persistent "
+                    "ungated logit imitation with kappa0=1 "
+                    "and no label noise"
+                )
+
         if not (0 < self.gate_tau < float("inf")):
             raise ValueError("gate_tau must be finite and positive")
         if self.t_p < 0 or self.t_d < 0:

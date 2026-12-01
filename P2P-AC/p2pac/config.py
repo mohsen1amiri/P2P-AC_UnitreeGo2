@@ -75,6 +75,15 @@ OPTIONS: list[Option] = [
        "checkpoint and skip a finished one; never: refuse to use an existing directory; must: fail if there is no checkpoint.",
        str, choices=("auto", "never", "must")),
     _O("allow_config_change", False, "run", "Allow resuming a run with a different configuration (the change is recorded).", "bool"),
+    _O("stop_file", None, "run",
+       "Cooperative checkpoint-and-stop request file.",
+       str),
+    _O("fork_from", None, "run",
+       "Completed parent run directory for controlled "
+       "checkpoint branching.", str),
+    _O("fork_step", None, "run",
+       "Required environment step of the parent checkpoint.",
+       int),
     _O("force_new", False, "run", "Start a fresh attempt even if a finished run exists. It is written next to the old one "
        "(<name>__rerun_<time>); nothing is overwritten.", "bool"),
     _O("total_steps", 5_000_000, "run", "Training budget in environment steps.", int, paper="Fig. 2 (x-axis)"),
@@ -171,6 +180,14 @@ OPTIONS: list[Option] = [
        "Persistent advantage-gated actor-critic imitation.", "bool"),
     _O("persistent_imitation", False, "P2P-AC",
        "Maintain imitation without requiring an advantage gate.", "bool"),
+    _O("grad_diag_every", 0, "P2P-AC",
+       "Measure RL and weighted imitation gradients "
+       "every N actor updates; zero disables diagnostics.",
+       int),
+    _O("actor_objective", "hybrid", "P2P-AC",
+       "Actor optimization mode: hybrid actor-critic or "
+       "pure online logit-space imitation.", str,
+       choices=("hybrid", "imitation_only")),
     _O("gate_tau", 1.0, "P2P-AC",
        "Soft-advantage sigmoid temperature.", float),
     _O("execute_planner", True, "P2P-AC", "The planner chooses the executed actions for t < T_p "
@@ -273,6 +290,7 @@ PRESETS: dict[str, dict[str, Any]] = {
 
 # Keys that may differ between the first invocation and a resume without --allow-config-change.
 RESUME_VOLATILE_KEYS = {
+    "stop_file",
     "resume", "allow_config_change", "force_new", "learner_device", "notes", "run_dir", "output_root", "total_steps",
     "locomotion_checkpoint", "video", "config", "app_launcher",
 }
@@ -373,6 +391,61 @@ def resolve(ns: argparse.Namespace) -> argparse.Namespace:
 def validate(c: argparse.Namespace) -> None:
     """Reject inconsistent settings (fail fast, before any simulator is launched)."""
     errors = []
+
+    if c.grad_diag_every < 0:
+        errors.append(
+            "grad_diag_every must be non-negative"
+        )
+
+    if (c.fork_from is None) != (c.fork_step is None):
+        errors.append(
+            "fork_from and fork_step must be supplied together"
+        )
+
+    if c.fork_from is not None:
+        if c.method != "p2p" or c.algo != "sac":
+            errors.append(
+                "Controlled checkpoint branching currently "
+                "requires P2P-SAC"
+            )
+
+        if c.fork_step is None or not (
+            0 < c.fork_step < c.total_steps
+        ):
+            errors.append(
+                "fork_step must satisfy "
+                "0 < fork_step < total_steps"
+            )
+
+        if c.eval_mode != "snapshot":
+            errors.append(
+                "Checkpoint branching requires snapshot evaluation"
+            )
+
+        if c.force_new or c.allow_config_change:
+            errors.append(
+                "Checkpoint branching disallows force_new "
+                "and allow_config_change"
+            )
+
+    if c.actor_objective == "imitation_only":
+        if c.method != "p2p" or c.algo != "sac":
+            errors.append(
+                "Imitation-only mode currently requires P2P-SAC"
+            )
+        if (
+            c.advantage_gate
+            or not c.persistent_imitation
+            or c.kappa0 != 1.0
+            or c.imitation_space != "logit"
+            or c.label_noise_std != 0.0
+        ):
+            errors.append(
+                "Imitation-only mode requires persistent "
+                "ungated logit imitation with kappa0=1 "
+                "and no label noise"
+            )
+
     if c.advantage_gate or c.persistent_imitation:
         if c.method != "p2p" or c.algo not in ("sac", "td3", "ddpg"):
             errors.append(

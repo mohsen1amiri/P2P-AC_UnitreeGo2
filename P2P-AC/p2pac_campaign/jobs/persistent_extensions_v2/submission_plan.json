@@ -1,0 +1,410 @@
+[
+  {
+    "account": "naiss2025-22-1763-gpu",
+    "array_spec": "0-2%2",
+    "array_tasks": 3,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_mohsen_independent.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "mohsen_independent",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_mohsen_independent.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/mohsen/independent",
+    "max_concurrent_gpu_groups": 2,
+    "new_interactions": 45000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "mohsen",
+    "role": "independent",
+    "tasks": [
+      {
+        "algorithm": "td3",
+        "array_task": 0,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B6",
+        "variant": "B6_td3_ungated_k10_exec"
+      },
+      {
+        "algorithm": "sac",
+        "array_task": 1,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B15",
+        "variant": "B15_sac_ungated_k1_noexec"
+      },
+      {
+        "algorithm": "sac",
+        "array_task": 2,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "H1",
+        "variant": "H1_sac_online_imitation_only"
+      }
+    ],
+    "training_processes": 9,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array_spec": "0-1%2",
+    "array_tasks": 2,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_independent.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "sindri_independent",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_independent.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/sindri/independent",
+    "max_concurrent_gpu_groups": 2,
+    "new_interactions": 30000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "sindri",
+    "role": "independent",
+    "tasks": [
+      {
+        "algorithm": "td3",
+        "array_task": 0,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B10",
+        "variant": "B10_td3_gated_k10_noexec"
+      },
+      {
+        "algorithm": "td3",
+        "array_task": 1,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B16",
+        "variant": "B16_td3_ungated_k1_noexec"
+      }
+    ],
+    "training_processes": 6,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-607-gpu",
+    "array_spec": "0-2%2",
+    "array_tasks": 3,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_venktesh_independent.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "venktesh_independent",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_venktesh_independent.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/venktesh/independent",
+    "max_concurrent_gpu_groups": 2,
+    "new_interactions": 45000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "venktesh",
+    "role": "independent",
+    "tasks": [
+      {
+        "algorithm": "ddpg",
+        "array_task": 0,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B8",
+        "variant": "B8_ddpg_ungated_k10_exec"
+      },
+      {
+        "algorithm": "ddpg",
+        "array_task": 1,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B11",
+        "variant": "B11_ddpg_gated_k10_noexec"
+      },
+      {
+        "algorithm": "ddpg",
+        "array_task": 2,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B17",
+        "variant": "B17_ddpg_ungated_k1_noexec"
+      }
+    ],
+    "training_processes": 9,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-4-2061-gpu",
+    "array_spec": "0-3%2",
+    "array_tasks": 4,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_alireza_independent.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "alireza_independent",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_alireza_independent.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/alireza/independent",
+    "max_concurrent_gpu_groups": 2,
+    "new_interactions": 60000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "alireza",
+    "role": "independent",
+    "tasks": [
+      {
+        "algorithm": "td3",
+        "array_task": 0,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B7",
+        "variant": "B7_td3_ungated_k5_exec"
+      },
+      {
+        "algorithm": "ddpg",
+        "array_task": 1,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B9",
+        "variant": "B9_ddpg_ungated_k5_exec"
+      },
+      {
+        "algorithm": "td3",
+        "array_task": 2,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B13",
+        "variant": "B13_td3_ungated_k1_exec"
+      },
+      {
+        "algorithm": "ddpg",
+        "array_task": 3,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B14",
+        "variant": "B14_ddpg_ungated_k1_exec"
+      }
+    ],
+    "training_processes": 12,
+    "worktree": "/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "hosseinzadeh",
+    "array_spec": "0-2%2",
+    "array_tasks": 3,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_kamiak_independent.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "kamiak_independent",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_kamiak_independent.sbatch",
+    "log_directory": "/data/lab/hosseinzadeh/personal/mohsen.amiri/P2P-AC_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/kamiak/independent",
+    "max_concurrent_gpu_groups": 2,
+    "new_interactions": 45000000,
+    "requires_old_kamiak_completion": true,
+    "resource": "kamiak",
+    "role": "independent",
+    "tasks": [
+      {
+        "algorithm": "sac",
+        "array_task": 0,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B18",
+        "variant": "B18_sac_ungated_k10_noexec"
+      },
+      {
+        "algorithm": "td3",
+        "array_task": 1,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B19",
+        "variant": "B19_td3_ungated_k10_noexec"
+      },
+      {
+        "algorithm": "ddpg",
+        "array_task": 2,
+        "new_interactions": 15000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B20",
+        "variant": "B20_ddpg_ungated_k10_noexec"
+      }
+    ],
+    "training_processes": 9,
+    "worktree": "/data/lab/hosseinzadeh/personal/mohsen.amiri/P2P-AC_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array_spec": "0-0%1",
+    "array_tasks": 1,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_prefix.txt",
+    "dependency": null,
+    "dependency_type": null,
+    "job_key": "sindri_prefix",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_prefix.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/sindri/prefix",
+    "max_concurrent_gpu_groups": 1,
+    "new_interactions": 3000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "sindri",
+    "role": "prefix",
+    "tasks": [
+      {
+        "algorithm": "sac",
+        "array_task": 0,
+        "new_interactions": 3000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B12_prefix",
+        "variant": "B12_prefix_sac_ungated_k1_exec"
+      }
+    ],
+    "training_processes": 3,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2025-22-1763-gpu",
+    "array_spec": "0-0%1",
+    "array_tasks": 1,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_mohsen_continuation.txt",
+    "dependency": "sindri_prefix",
+    "dependency_type": "afterok",
+    "job_key": "mohsen_continuation",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_mohsen_continuation.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/mohsen/continuation",
+    "max_concurrent_gpu_groups": 1,
+    "new_interactions": 12000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "mohsen",
+    "role": "continuation",
+    "tasks": [
+      {
+        "algorithm": "sac",
+        "array_task": 0,
+        "new_interactions": 12000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "B12",
+        "variant": "B12_sac_ungated_k1_exec"
+      }
+    ],
+    "training_processes": 3,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array_spec": "0-0%1",
+    "array_tasks": 1,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_continuation.txt",
+    "dependency": "sindri_prefix",
+    "dependency_type": "afterok",
+    "job_key": "sindri_continuation",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_sindri_continuation.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/sindri/continuation",
+    "max_concurrent_gpu_groups": 1,
+    "new_interactions": 12000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "sindri",
+    "role": "continuation",
+    "tasks": [
+      {
+        "algorithm": "sac",
+        "array_task": 0,
+        "new_interactions": 12000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "H2",
+        "variant": "H2_sac_rl_only_after_1m"
+      }
+    ],
+    "training_processes": 3,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-607-gpu",
+    "array_spec": "0-0%1",
+    "array_tasks": 1,
+    "command_file": "p2pac_campaign/jobs/persistent_extensions_v2/training_venktesh_continuation.txt",
+    "dependency": "sindri_prefix",
+    "dependency_type": "afterok",
+    "job_key": "venktesh_continuation",
+    "job_script": "p2pac_campaign/jobs/persistent_extensions_v2/training_venktesh_continuation.sbatch",
+    "log_directory": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC/p2pac_campaign/logs/persistent_extensions_v2/venktesh/continuation",
+    "max_concurrent_gpu_groups": 1,
+    "new_interactions": 12000000,
+    "requires_old_kamiak_completion": false,
+    "resource": "venktesh",
+    "role": "continuation",
+    "tasks": [
+      {
+        "algorithm": "sac",
+        "array_task": 0,
+        "new_interactions": 12000000,
+        "seeds": [
+          0,
+          1,
+          2
+        ],
+        "stage": "H3",
+        "variant": "H3_sac_imitation_only_after_1m"
+      }
+    ],
+    "training_processes": 3,
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_UnitreeGo2_extensions_v2/P2P-AC"
+  }
+]

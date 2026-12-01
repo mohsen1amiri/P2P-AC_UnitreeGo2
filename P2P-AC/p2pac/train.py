@@ -75,6 +75,12 @@ def prepare_run_dir(cfg: argparse.Namespace) -> tuple[Optional[RunDir], Optional
     elif cfg.resume == "must":
         raise SystemExit(f"--resume must: run directory does not exist: {root}")
     run.create()
+
+    if cfg.fork_from is not None:
+        from p2pac.runtime.forking import prepare_fork
+
+        return run, prepare_fork(cfg, run)
+
     return run, None
 
 
@@ -164,7 +170,11 @@ def run_learning(cfg, run: RunDir, resume_ckpt: Optional[str]) -> int:
     from stable_baselines3.common.monitor import Monitor
     from stable_baselines3.common.vec_env import DummyVecEnv
 
-    from p2pac.algos import build_model, model_class
+    from p2pac.algos import (
+        build_model,
+        model_class,
+        p2p_config_from_args,
+    )
     from p2pac.envs import make_env
     from p2pac.runtime.callbacks import RunCallback
     from p2pac.runtime.checkpoint import CheckpointManager, checkpoint_step, load_replay_buffer, load_trainer_state
@@ -209,10 +219,34 @@ def run_learning(cfg, run: RunDir, resume_ckpt: Optional[str]) -> int:
     if resume_ckpt is not None:
         t_ckpt = checkpoint_step(resume_ckpt)
         model = model_class(cfg.algo).load(os.path.join(resume_ckpt, "model.zip"), env=vec, device=device)
+        if cfg.fork_from is not None:
+
+            if int(model.num_timesteps) != t_ckpt:
+                raise RuntimeError(
+                    "Model timestep differs from checkpoint metadata"
+                )
+
+            # Preserve weights and optimizer states, but explicitly
+            # install the intended continuation configuration.
+
+            model.p2p = p2p_config_from_args(cfg)
+
         rb = load_replay_buffer(resume_ckpt, model.device)
         if rb is not None:
             model.replay_buffer = rb
         trainer_state = load_trainer_state(resume_ckpt)
+
+        if (
+            cfg.fork_from is not None
+            and t_ckpt == cfg.fork_step
+        ):
+            state = trainer_state["callback"]
+
+            state["last_eval_t"] = t_ckpt
+
+            while state["next_eval"] <= t_ckpt:
+                state["next_eval"] += cfg.eval_every
+
         vec._reset_seeds()                      # SB3's load() re-seeded the env; continue its stream instead
         set_rng_states(trainer_state["rng"])
         env.np_random.bit_generator.state = trainer_state["env_np_random"]
@@ -372,7 +406,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         add_to_launcher_args(launcher_args)      # robot model and textures from assets/isaac_sim (P2PAC_ISAAC_ASSETS)
         app = AppLauncher(launcher_args).app
     try:
-        write_run_files(run, cfg, resumed=resume_ckpt is not None)
+        write_run_files(
+            run,
+            cfg,
+            resumed=(
+                resume_ckpt is not None
+                and run.exists()
+            ),
+        )
         if cfg.method == "planner":
             return run_planner_reference(cfg, run)
         if cfg.method == "bc":

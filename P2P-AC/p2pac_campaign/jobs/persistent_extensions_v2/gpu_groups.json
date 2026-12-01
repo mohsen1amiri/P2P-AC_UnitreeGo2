@@ -1,0 +1,268 @@
+[
+  {
+    "algorithm": "td3",
+    "configuration_id": "B6",
+    "dependency": null,
+    "group_index": 0,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B6",
+    "variant": "B6_td3_ungated_k10_exec"
+  },
+  {
+    "algorithm": "td3",
+    "configuration_id": "B7",
+    "dependency": null,
+    "group_index": 1,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B7",
+    "variant": "B7_td3_ungated_k5_exec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B8",
+    "dependency": null,
+    "group_index": 2,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B8",
+    "variant": "B8_ddpg_ungated_k10_exec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B9",
+    "dependency": null,
+    "group_index": 3,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B9",
+    "variant": "B9_ddpg_ungated_k5_exec"
+  },
+  {
+    "algorithm": "td3",
+    "configuration_id": "B10",
+    "dependency": null,
+    "group_index": 4,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B10",
+    "variant": "B10_td3_gated_k10_noexec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B11",
+    "dependency": null,
+    "group_index": 5,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B11",
+    "variant": "B11_ddpg_gated_k10_noexec"
+  },
+  {
+    "algorithm": "td3",
+    "configuration_id": "B13",
+    "dependency": null,
+    "group_index": 6,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B13",
+    "variant": "B13_td3_ungated_k1_exec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B14",
+    "dependency": null,
+    "group_index": 7,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B14",
+    "variant": "B14_ddpg_ungated_k1_exec"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "B15",
+    "dependency": null,
+    "group_index": 8,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B15",
+    "variant": "B15_sac_ungated_k1_noexec"
+  },
+  {
+    "algorithm": "td3",
+    "configuration_id": "B16",
+    "dependency": null,
+    "group_index": 9,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B16",
+    "variant": "B16_td3_ungated_k1_noexec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B17",
+    "dependency": null,
+    "group_index": 10,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B17",
+    "variant": "B17_ddpg_ungated_k1_noexec"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "B18",
+    "dependency": null,
+    "group_index": 11,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B18",
+    "variant": "B18_sac_ungated_k10_noexec"
+  },
+  {
+    "algorithm": "td3",
+    "configuration_id": "B19",
+    "dependency": null,
+    "group_index": 12,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B19",
+    "variant": "B19_td3_ungated_k10_noexec"
+  },
+  {
+    "algorithm": "ddpg",
+    "configuration_id": "B20",
+    "dependency": null,
+    "group_index": 13,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B20",
+    "variant": "B20_ddpg_ungated_k10_noexec"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "H1",
+    "dependency": null,
+    "group_index": 14,
+    "new_interactions": 15000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "H1",
+    "variant": "H1_sac_online_imitation_only"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "B12",
+    "dependency": null,
+    "group_index": 15,
+    "new_interactions": 3000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B12_prefix",
+    "variant": "B12_prefix_sac_ungated_k1_exec"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "B12",
+    "dependency": "B12_prefix",
+    "group_index": 16,
+    "new_interactions": 12000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "B12",
+    "variant": "B12_sac_ungated_k1_exec"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "H2",
+    "dependency": "B12_prefix",
+    "group_index": 17,
+    "new_interactions": 12000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "H2",
+    "variant": "H2_sac_rl_only_after_1m"
+  },
+  {
+    "algorithm": "sac",
+    "configuration_id": "H3",
+    "dependency": "B12_prefix",
+    "group_index": 18,
+    "new_interactions": 12000000,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "stage": "H3",
+    "variant": "H3_sac_imitation_only_after_1m"
+  }
+]

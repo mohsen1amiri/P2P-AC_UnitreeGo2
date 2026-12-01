@@ -31,6 +31,120 @@ from p2pac.algos.buffers import AnnotatedSamples, PendingExtras
 from p2pac.algos.schedule import P2PConfig
 
 
+def actor_gradient_diagnostics(
+    actor,
+    rl_loss: th.Tensor,
+    weighted_imitation_loss: th.Tensor,
+    eps: float = 1e-12,
+) -> dict[str, float]:
+    """Measure the two actor-gradient components.
+
+    Uses the existing loss graphs without writing to
+    parameter.grad, changing parameters, sampling actions,
+    or performing optimizer updates.
+
+    The imitation gradient includes its actual coefficient
+    and, when applicable, the detached advantage gate.
+    """
+
+    params = tuple(
+        p for p in actor.parameters()
+        if p.requires_grad
+    )
+
+    if not params:
+        raise RuntimeError(
+            "Actor has no trainable parameters"
+        )
+
+    gr = th.autograd.grad(
+        rl_loss,
+        params,
+        retain_graph=True,
+        create_graph=False,
+        allow_unused=True,
+    )
+
+    gi = th.autograd.grad(
+        weighted_imitation_loss,
+        params,
+        retain_graph=True,
+        create_graph=False,
+        allow_unused=True,
+    )
+
+    # Accumulate in float64 for numerical robustness.
+    # An unused parameter contributes a zero gradient.
+
+    with th.no_grad():
+
+        rr = th.zeros(
+            (),
+            device=params[0].device,
+            dtype=th.float64,
+        )
+
+        ii = th.zeros_like(rr)
+        ri = th.zeros_like(rr)
+
+        for r, i in zip(gr, gi):
+
+            if r is not None:
+
+                r = r.detach().to(th.float64)
+                rr += r.square().sum()
+
+            if i is not None:
+
+                i = i.detach().to(th.float64)
+                ii += i.square().sum()
+
+            if r is not None and i is not None:
+
+                ri += (r * i).sum()
+
+        finite = th.isfinite(
+            th.stack((rr, ii, ri))
+        ).all()
+
+        if not bool(finite.item()):
+
+            return {
+                "grad_diag_samples": 1.0,
+                "grad_diag_finite": 0.0,
+            }
+
+        nr = float(rr.sqrt().item())
+        ni = float(ii.sqrt().item())
+        dot = float(ri.item())
+
+        combined = float(
+            (rr + ii + 2.0 * ri)
+            .clamp_min(0.0)
+            .sqrt()
+            .item()
+        )
+
+        cosine = (
+            max(-1.0, min(1.0, dot / (nr * ni)))
+            if nr > 0.0 and ni > 0.0
+            else float("nan")
+        )
+
+        return {
+            "grad_diag_samples": 1.0,
+            "grad_diag_finite": 1.0,
+            "grad_rl_norm": nr,
+            "grad_imitation_weighted_norm": ni,
+            "grad_imitation_to_rl_ratio": (
+                ni / (nr + eps)
+            ),
+            "grad_cosine_similarity": cosine,
+            "grad_dot_product": dot,
+            "grad_combined_norm": combined,
+        }
+
+
 class StatAccumulator:
     """Accumulates scalar learner statistics between two flushes of the learner log."""
 
@@ -54,6 +168,11 @@ class StatAccumulator:
 
     def pop(self) -> dict[str, float]:
         out = {k: self._sums[k] / self._counts[k] for k in self._sums if self._counts[k] > 0}
+        if self._counts.get("grad_diag_samples", 0):
+            out["grad_diag_samples"] = int(
+                self._sums["grad_diag_samples"]
+            )
+
         out.update(self._last)
         out["n_updates_in_window"] = max(self._counts.values()) if self._counts else 0
         self._sums.clear()
@@ -242,7 +361,136 @@ class P2PSAC(PlannerToPolicyMixin, SAC):
         self._p2p_init(p2p_config)
         super().__init__(*args, **kwargs)
 
+    def _train_imitation_only(
+        self,
+        gradient_steps: int,
+        batch_size: int = 64,
+    ) -> None:
+        """Online supervised logit regression.
+
+        No Bellman update, critic optimization, entropy
+        optimization or reward-based actor gradient is used.
+        """
+
+        self.policy.set_training_mode(True)
+
+        self._update_learning_rate(
+            [self.actor.optimizer]
+        )
+
+        t = int(self.num_timesteps)
+        kappa = self.p2p.kappa(t)
+
+        if kappa != 1.0:
+            raise RuntimeError(
+                "Imitation-only mode requires kappa=1"
+            )
+
+        losses = []
+
+        for _ in range(gradient_steps):
+
+            data = self.replay_buffer.sample(
+                batch_size,
+                env=self._vec_normalize_env,
+            )
+
+            if not isinstance(data, AnnotatedSamples):
+                raise RuntimeError(
+                    "Imitation-only mode needs annotated replay"
+                )
+
+            mask = data.planner_mask
+
+            if float(mask.sum().item()) <= 0.0:
+                raise RuntimeError(
+                    "Imitation-only minibatch has no planner labels"
+                )
+
+            pre, _, _ = self.actor.get_action_dist_params(
+                data.observations
+            )
+
+            ell = self._imitation_loss(
+                data, pre, None
+            )
+
+            imitation = (mask * ell).mean()
+
+            if not bool(th.isfinite(imitation).item()):
+                raise FloatingPointError(
+                    "Non-finite imitation-only loss"
+                )
+
+            self.actor.optimizer.zero_grad(
+                set_to_none=True
+            )
+
+            imitation.backward()
+
+            self.actor.optimizer.step()
+
+            loss = float(imitation.item())
+            losses.append(loss)
+
+            self.learner_stats.add(
+                actor_loss_total=loss,
+                imitation_loss=loss,
+                imitation_loss_on_labelled=float(
+                    (mask * ell).detach().sum().item()
+                    / mask.sum().item()
+                ),
+                batch_frac_iota=float(
+                    mask.mean().item()
+                ),
+                batch_frac_planner_buffer=float(
+                    data.from_planner_buffer.mean().item()
+                ),
+                logit_abs_mean=float(
+                    pre.detach().abs().mean().item()
+                ),
+                advantage_gate_mean=1.0,
+                effective_imitation_weight=1.0,
+                rl_actor_update=0.0,
+                critic_update=0.0,
+                entropy_update=0.0,
+                imitation_actor_update=1.0,
+            )
+
+        self._n_updates += gradient_steps
+
+        self.learner_stats.set_last(
+            kappa=kappa,
+            phase=self.p2p.phase(t),
+            n_updates=self._n_updates,
+            timesteps=t,
+        )
+
+        self.logger.record(
+            "train/n_updates",
+            self._n_updates,
+            exclude="tensorboard",
+        )
+
+        if losses:
+            self.logger.record(
+                "train/actor_loss",
+                np.mean(losses),
+            )
+
+        self.logger.record("p2p/kappa", kappa)
+
     def train(self, gradient_steps: int, batch_size: int = 64) -> None:
+
+        if getattr(
+            self.p2p, "actor_objective", "hybrid"
+        ) == "imitation_only":
+
+            self._train_imitation_only(
+                gradient_steps, batch_size
+            )
+            return
+
         self.policy.set_training_mode(True)
         optimizers = [self.actor.optimizer, self.critic.optimizer]
         if self.ent_coef_optimizer is not None:
@@ -350,6 +598,26 @@ class P2PSAC(PlannerToPolicyMixin, SAC):
                     if self.p2p.persistent_imitation:
                         extra["advantage_gate_mean"] = 1.0
                         extra["effective_imitation_weight"] = kappa
+
+                diag_every = getattr(
+                    self.p2p, "grad_diag_every", 0
+                )
+
+                actor_update = (
+                    self._n_updates + gradient_step + 1
+                )
+
+                if (
+                    diag_every > 0
+                    and actor_update % diag_every == 0
+                ):
+                    extra.update(
+                        actor_gradient_diagnostics(
+                            self.actor,
+                            actor_loss,
+                            kappa * imitation,
+                        )
+                    )
 
                 actor_loss = actor_loss + kappa * imitation
                 extra["imitation_loss"] = float(imitation.item())
@@ -483,6 +751,26 @@ def _td3_train(self, gradient_steps: int, batch_size: int) -> None:
                     if self.p2p.persistent_imitation:
                         extra["advantage_gate_mean"] = 1.0
                         extra["effective_imitation_weight"] = kappa
+
+                diag_every = getattr(
+                    self.p2p, "grad_diag_every", 0
+                )
+
+                actor_update = (
+                    self._n_updates // self.policy_delay
+                )
+
+                if (
+                    diag_every > 0
+                    and actor_update % diag_every == 0
+                ):
+                    extra.update(
+                        actor_gradient_diagnostics(
+                            self.actor,
+                            actor_loss,
+                            kappa * imitation,
+                        )
+                    )
 
                 actor_loss = actor_loss + kappa * imitation
                 extra["imitation_loss"] = float(imitation.item())

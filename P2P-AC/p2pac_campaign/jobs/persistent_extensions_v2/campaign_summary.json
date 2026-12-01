@@ -1,0 +1,21 @@
+{
+  "actual_new_interactions": 264000000,
+  "base_B_manifest_sha256": "ddbfa064efa69ed5b7090fdf90fba4f3134db5b43a272dd255ec7d54cf10b965",
+  "configurations": 18,
+  "continuation_gpu_groups": 3,
+  "execution_stages": 57,
+  "experiment": "persistent_extensions_v2",
+  "fork_step": 1000000,
+  "gpu_groups": 19,
+  "gradient_diagnostic_interval": 1000,
+  "independent_gpu_groups": 15,
+  "logical_runs": 54,
+  "nominal_new_interactions": 270000000,
+  "prefix_gpu_groups": 1,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "shared_checkpoint_savings": 6000000
+}

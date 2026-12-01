@@ -1,0 +1,167 @@
+[
+  {
+    "group_index": 0,
+    "configuration_id": "B6",
+    "variant": "B6_td3_ungated_k10_exec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 1,
+    "configuration_id": "B7",
+    "variant": "B7_td3_ungated_k5_exec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 2,
+    "configuration_id": "B8",
+    "variant": "B8_ddpg_ungated_k10_exec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 3,
+    "configuration_id": "B9",
+    "variant": "B9_ddpg_ungated_k5_exec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 4,
+    "configuration_id": "B10",
+    "variant": "B10_td3_gated_k10_noexec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 5,
+    "configuration_id": "B11",
+    "variant": "B11_ddpg_gated_k10_noexec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 6,
+    "configuration_id": "B12",
+    "variant": "B12_sac_ungated_k1_exec",
+    "algorithm": "sac",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 7,
+    "configuration_id": "B13",
+    "variant": "B13_td3_ungated_k1_exec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 8,
+    "configuration_id": "B14",
+    "variant": "B14_ddpg_ungated_k1_exec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 9,
+    "configuration_id": "B15",
+    "variant": "B15_sac_ungated_k1_noexec",
+    "algorithm": "sac",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 10,
+    "configuration_id": "B16",
+    "variant": "B16_td3_ungated_k1_noexec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 11,
+    "configuration_id": "B17",
+    "variant": "B17_ddpg_ungated_k1_noexec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 12,
+    "configuration_id": "B18",
+    "variant": "B18_sac_ungated_k10_noexec",
+    "algorithm": "sac",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 13,
+    "configuration_id": "B19",
+    "variant": "B19_td3_ungated_k10_noexec",
+    "algorithm": "td3",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "group_index": 14,
+    "configuration_id": "B20",
+    "variant": "B20_ddpg_ungated_k10_noexec",
+    "algorithm": "ddpg",
+    "seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+]
