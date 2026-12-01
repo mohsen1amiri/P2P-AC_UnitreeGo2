@@ -513,7 +513,7 @@ def default_run_dir(c: argparse.Namespace) -> str:
 def diff_configs(old: dict, new: dict, ignore: Optional[set] = None) -> dict:
     ignore = ignore or set()
     keys = (set(old) | set(new)) - ignore
-    return {k: (old.get(k), new.get(k)) for k in sorted(keys) if json.dumps(old.get(k), default=str) != json.dumps(new.get(k), default=str)}
+    return {k: (old.get(k), new.get(k)) for k in sorted(keys) if json.dumps(old.get(k), sort_keys=True, default=str) != json.dumps(new.get(k), sort_keys=True, default=str)}
 
 
 # ----------------------------------------------------------------------------------------------------
