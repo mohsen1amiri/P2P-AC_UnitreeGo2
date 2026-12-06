@@ -86,7 +86,7 @@ def require_file(path):
         raise RuntimeError(f"Empty file: {path}")
 
 
-def verify_result(args, exit_code):
+def verify_result(args, exit_code, *, cooperative_stop=False, initial_latest=None):
 
     root = run_directory(args)
 
@@ -97,6 +97,18 @@ def verify_result(args, exit_code):
     status = read_json(
         root / "status.json"
     )
+
+    # Isaac/container shutdown can mask EXIT_PREEMPTED
+    # as exit zero. Accept this only after a requested
+    # cooperative stop and verified fresh checkpoint.
+    masked_preemption = (
+        exit_code == 0
+        and cooperative_stop
+        and status.get("state") == "preempted"
+    )
+
+    if masked_preemption:
+        exit_code = 3
 
     if exit_code == 0:
 
@@ -181,16 +193,37 @@ def verify_result(args, exit_code):
             "Status and checkpoint metadata disagree"
         )
 
+    if masked_preemption:
+        if meta.get("tag") != "preemption":
+            raise RuntimeError(
+                "Masked preemption requires a preemption checkpoint"
+            )
+
+        if latest == initial_latest or step <= 0:
+            raise RuntimeError(
+                "No fresh preemption checkpoint"
+            )
+
+        if int(status.get("step", -1)) not in (step, step + 1):
+            raise RuntimeError(
+                "Preempted status step and checkpoint disagree"
+            )
+
     if exit_code == 0 and step != total:
 
         raise RuntimeError(
             "Final checkpoint is not at target step"
         )
 
+    if masked_preemption:
+        log("Cooperative preemption verified despite raw exit=0")
+
     log(
         f"VERIFIED exit={exit_code} "
         f"checkpoint={step} run={root}"
     )
+
+    return exit_code
 
 
 def main():
@@ -304,6 +337,7 @@ def main():
     )
 
     active = {}
+    initial_latest = {}
     next_task = 0
     completed = 0
     interrupted = 0
@@ -346,6 +380,14 @@ def main():
                     f"{run_directory(args)}"
                 )
 
+                pointer = roots[next_task] / "checkpoints" / "LATEST"
+
+                initial_latest[next_task] = (
+                    pointer.read_text().strip()
+                    if pointer.is_file()
+                    else None
+                )
+
                 process = subprocess.Popen(
                     [
                         "bash",
@@ -384,9 +426,15 @@ def main():
 
                 try:
 
-                    verify_result(
+                    rc = verify_result(
                         commands[index],
                         rc,
+                        cooperative_stop=(
+                            stop_requested
+                            and stop_announced
+                            and not failed
+                        ),
+                        initial_latest=initial_latest[index],
                     )
 
                     if rc == 0:
