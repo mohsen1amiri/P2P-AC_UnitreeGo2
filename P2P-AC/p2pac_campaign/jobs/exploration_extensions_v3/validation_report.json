@@ -1,0 +1,336 @@
+{
+  "account_limits_revalidated": false,
+  "base_operational_revision": "26862c1198b554450fed04a6eb5b92dd8901be7b",
+  "campaign": "exploration_extensions_v3",
+  "existing_hpc_jobs_modified": false,
+  "existing_scientific_source_modified": false,
+  "file_sha256": {
+    "allocation/gpu_groups.json": "3df8eb200419a4a2ec671d2cc3064b4d2dd105a949989d4f030b08625c4ad8b3",
+    "allocation/submission_plan.json": "9e803c0a1f955ad8497bd5f85699945d1282ba989ec00a1917e2673024ca0b7f",
+    "allocation/training_alireza_v2.txt": "3214e7317edf5a4547b8e690888281d6f71816eddf91fa360a34df177acd20ca",
+    "allocation/training_kamiak_v2.txt": "b1c5868dabecc9933ca8dfe8f964bbfbba57abdd214a8416ced76a1eac151c84",
+    "allocation/training_mohsen_original.txt": "a2c6d0477ac89ae72a0f56ba42372be435bf2051967b698b6e6669e4090adb36",
+    "allocation/training_mohsen_v2.txt": "17f129b034b13493e75d7a8d94d697b7a807f1c56e3c694674fc6350d94d1ce7",
+    "allocation/training_sindri_original.txt": "03229db550cb838dbae3e175728382593e4fbd07cd4e148524536f8205d1de4e",
+    "allocation/training_sindri_v2.txt": "bcbd092660146286e488a9cc0b575d38c376a75bf27bddc0e3e63d62603b22f3",
+    "allocation/training_venktesh_v1.txt": "7919b960e0be3ecf24345e93c577088c5469cad0a8eb9c45d13962549da8c82b",
+    "allocation/training_venktesh_v2.txt": "8cfc8d402e3a07c969b1b4ccbe5d0aa1338e51c81fb6c28b885abdd7d66c483d",
+    "batch/deployment_manifest.json": "5be5ef7dd7654545ca93a5f5181dbc243f27b99f957aafa070f761b76e3f60ac",
+    "batch/training_alireza_v2.sbatch": "22b526d767d5d43c726c457206b381a1253c7bd86f20dce359039524159528e7",
+    "batch/training_kamiak_v2.sbatch": "e291e6ae7cada0b7c4ee4541fad90605e36891c547fb15d41ef222fab9f24df7",
+    "batch/training_mohsen_original.sbatch": "54f14913b2d6152b35418cc1ca0747e9090324e7844ff7ee55ae0639220c6d07",
+    "batch/training_mohsen_v2.sbatch": "ac1fc4ad2aacc36053e2c39f8c5065428f463591364d971d5bc152c0bf65bd1b",
+    "batch/training_sindri_original.sbatch": "b1fb2b3572add0831db9c0bb7deeb82514c0d2a31bf15e7848aa6a169958273b",
+    "batch/training_sindri_v2.sbatch": "83083eca4b9d54aec85d4435f11feaafc1664d08f55cd2c92d5e6a3b09f8add4",
+    "batch/training_venktesh_v1.sbatch": "31a4366219e6ee9f8a1a10b2f81f80d2b72aad76cd7e1c912f97f1fe2bccc37a",
+    "batch/training_venktesh_v2.sbatch": "a4096f0071255e89bfca44cd2de6eb2f195566519a7a2daa6045129653c3b478",
+    "batch/verify_runtime.py": "8be5ca5f1031c2231306439116e75fbea7e7ce334ab2058eadf2ef9f5ec27622",
+    "campaign_summary.json": "3424ed28d32bae3c74a9fd41a5dc87061f03c2196ee6fc2b105c1dddfeb315d6",
+    "operational/compatibility_report.json": "a3ab383ace6c074eca31eacd1cdcf0dc9462bed11ed5783a4772b04221081dba",
+    "operational/original_cooperative_stop.patch": "00d496540c51a070b41731fee850251cc43de20aaccaf5a4415533b247c7e962",
+    "operational/run_group_v2.py": "1aa12674f71fa6792ce83d5be842aef2e445d4badd4df751c0e4ed378043fd56",
+    "operational/test_v2_masked_preemption.py": "07bd56c06c23c6140de91aa9a06f7a9259d48b70f7755af26f176dfe18d9b2a9",
+    "operational/v1_cooperative_stop.patch": "7dad475a0e46ad75fce9128f9d5f8bef92bc010ca5599d183acf9b4fcc7fb0fc",
+    "run_manifest.json": "4ac504264496adec98bd20a20cea25140dbe6eae2827ce503a758cff1d789aaa",
+    "training_original.txt": "c65af1bde0e0147c42ef5c26dafe096fed0939f93601db025065b4657e9186df",
+    "training_v1.txt": "7919b960e0be3ecf24345e93c577088c5469cad0a8eb9c45d13962549da8c82b",
+    "training_v2.txt": "5d4004f5af90bd384036792fb3a6571135cac3601e71adc3ddf30f93aff7148e"
+  },
+  "full_regression_suite_passed": true,
+  "gpu_groups": 32,
+  "gpu_runtime_validated": false,
+  "job_arrays": 8,
+  "learners": 96,
+  "manifest_sha256": "4ac504264496adec98bd20a20cea25140dbe6eae2827ce503a758cff1d789aaa",
+  "negative_guard_tests": [
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "invalid_array_task"
+    },
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "incorrect_scientific_revision"
+    },
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "incorrect_worktree"
+    },
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "modified_training_commands"
+    },
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "unauthorized_scientific_modification"
+    },
+    {
+      "generation": "original",
+      "passed": true,
+      "test": "modified_operational_backport"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "invalid_array_task"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "incorrect_scientific_revision"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "incorrect_worktree"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "modified_training_commands"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "unauthorized_scientific_modification"
+    },
+    {
+      "generation": "v1",
+      "passed": true,
+      "test": "modified_operational_backport"
+    },
+    {
+      "generation": "v2",
+      "passed": true,
+      "test": "invalid_array_task"
+    },
+    {
+      "generation": "v2",
+      "passed": true,
+      "test": "incorrect_scientific_revision"
+    },
+    {
+      "generation": "v2",
+      "passed": true,
+      "test": "incorrect_worktree"
+    },
+    {
+      "generation": "v2",
+      "passed": true,
+      "test": "modified_training_commands"
+    },
+    {
+      "generation": "v2",
+      "passed": true,
+      "test": "unauthorized_scientific_modification"
+    }
+  ],
+  "positive_guard_tests": [
+    {
+      "array": "training_mohsen_original",
+      "generation": "original",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_mohsen_original",
+      "generation": "original",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_mohsen_original",
+      "generation": "original",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 3
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 4
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 5
+    },
+    {
+      "array": "training_sindri_original",
+      "generation": "original",
+      "passed": true,
+      "task": 6
+    },
+    {
+      "array": "training_venktesh_v1",
+      "generation": "v1",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_venktesh_v1",
+      "generation": "v1",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_venktesh_v1",
+      "generation": "v1",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 3
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 4
+    },
+    {
+      "array": "training_alireza_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 5
+    },
+    {
+      "array": "training_kamiak_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_kamiak_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_kamiak_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_mohsen_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_sindri_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_sindri_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_sindri_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 0
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 1
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 2
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 3
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 4
+    },
+    {
+      "array": "training_venktesh_v2",
+      "generation": "v2",
+      "passed": true,
+      "task": 5
+    }
+  ],
+  "project_quotas_revalidated": false,
+  "real_slurm_requeue_validated": false,
+  "scientific_revisions": {
+    "original": "6b77a8a73fa60e8fad6fae80d336b2e6d35291e5",
+    "v1": "ebde20a53addd81572b38d0364578b89ac2da3f7",
+    "v2": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf"
+  },
+  "status": "local_integration_verified",
+  "submission_authorized": false,
+  "training_interactions": 480000000
+}

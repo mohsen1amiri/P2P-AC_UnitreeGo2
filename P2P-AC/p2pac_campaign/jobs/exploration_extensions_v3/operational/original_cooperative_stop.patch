@@ -1,0 +1,67 @@
+--- a/P2P-AC/p2pac/config.py
++++ b/P2P-AC/p2pac/config.py
+@@ -75,6 +75,9 @@
+        "checkpoint and skip a finished one; never: refuse to use an existing directory; must: fail if there is no checkpoint.",
+        str, choices=("auto", "never", "must")),
+     _O("allow_config_change", False, "run", "Allow resuming a run with a different configuration (the change is recorded).", "bool"),
++    _O("stop_file", None, "run",
++       "Cooperative checkpoint-and-stop request file.",
++       str),
+     _O("force_new", False, "run", "Start a fresh attempt even if a finished run exists. It is written next to the old one "
+        "(<name>__rerun_<time>); nothing is overwritten.", "bool"),
+     _O("total_steps", 5_000_000, "run", "Training budget in environment steps.", int, paper="Fig. 2 (x-axis)"),
+@@ -267,6 +270,7 @@
+ 
+ # Keys that may differ between the first invocation and a resume without --allow-config-change.
+ RESUME_VOLATILE_KEYS = {
++    "stop_file",
+     "resume", "allow_config_change", "force_new", "learner_device", "notes", "run_dir", "output_root", "total_steps",
+     "locomotion_checkpoint", "video", "config", "app_launcher",
+ }
+--- a/P2P-AC/p2pac/runtime/callbacks.py
++++ b/P2P-AC/p2pac/runtime/callbacks.py
+@@ -20,6 +20,7 @@
+ 
+ import math
+ import os
++import time
+ from typing import Any, Callable, Optional
+ 
+ import numpy as np
+@@ -74,6 +75,7 @@
+             "last_eval_t": s.get("last_eval_t"),
+         }
+         self._stop_requested = False
++        self._stop_poll_at = 0.0
+         self._stop_now = False
+         self.preempted = False
+         self._at_boundary = True
+@@ -197,6 +199,28 @@
+ 
+     # ------------------------------------------------------------------------------------------
+     def _on_rollout_start(self) -> None:
++        # Cooperative stop requests avoid sending signals
++        # directly to the simulator's Python process.
++        stop_file = getattr(self.cfg, "stop_file", None)
++
++        if stop_file and not self._stop_requested:
++
++            now = time.monotonic()
++
++            if now >= self._stop_poll_at:
++
++                self._stop_poll_at = now + 1.0
++
++                if os.path.isfile(stop_file):
++
++                    print(
++                        "[p2pac] cooperative stop requested: "
++                        + stop_file,
++                        flush=True,
++                    )
++
++                    self.request_stop()
++
+         t = int(self.model.num_timesteps)
+         self._flush_learner(t)
+         self._phase_events(t)

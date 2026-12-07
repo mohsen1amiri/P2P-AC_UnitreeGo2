@@ -1,0 +1,34 @@
+{
+  "campaign": "exploration_extensions_v3",
+  "candidate_supervisor_revision": "26862c1198b554450fed04a6eb5b92dd8901be7b",
+  "ddpg_configurations": 27,
+  "ddpg_new_noise_values": [
+    0.05,
+    0.2,
+    0.5
+  ],
+  "ddpg_noise_values": [
+    0.05,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "ddpg_runs": 93,
+  "existing_ddpg_reference_runs": 31,
+  "existing_noise_reference": 0.1,
+  "existing_runs": 268,
+  "expanded_interactions": 1814000000,
+  "expanded_runs": 364,
+  "imitation_configurations": 1,
+  "imitation_runs": 3,
+  "new_configurations": 28,
+  "new_runs": 96,
+  "new_training_interactions": 480000000,
+  "revisions": {
+    "original": "6b77a8a73fa60e8fad6fae80d336b2e6d35291e5",
+    "v1": "ebde20a53addd81572b38d0364578b89ac2da3f7",
+    "v2": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf"
+  },
+  "status": "generated_not_submitted",
+  "submission_authorized": false
+}

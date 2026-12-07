@@ -1,0 +1,101 @@
+{
+  "configuration_checks": 96,
+  "cpu_checkpoint_resume_tests": [
+    {
+      "completed_steps": 3000,
+      "generation": "original",
+      "masked_preemption_verified": true,
+      "preemption_checkpoint": 564,
+      "restored_from_exact_checkpoint": true,
+      "resume_must": true,
+      "step_log_continuity": true,
+      "test_case": "vanilla_ddpg"
+    },
+    {
+      "completed_steps": 3000,
+      "generation": "original",
+      "masked_preemption_verified": true,
+      "preemption_checkpoint": 285,
+      "restored_from_exact_checkpoint": true,
+      "resume_must": true,
+      "step_log_continuity": true,
+      "test_case": "finite_p2p_ddpg"
+    },
+    {
+      "completed_steps": 3000,
+      "generation": "v1",
+      "masked_preemption_verified": true,
+      "preemption_checkpoint": 171,
+      "restored_from_exact_checkpoint": true,
+      "resume_must": true,
+      "step_log_continuity": true,
+      "test_case": "gated_ddpg"
+    },
+    {
+      "completed_steps": 3000,
+      "generation": "v2",
+      "masked_preemption_verified": true,
+      "preemption_checkpoint": 169,
+      "restored_from_exact_checkpoint": true,
+      "resume_must": true,
+      "step_log_continuity": true,
+      "test_case": "persistent_ddpg"
+    },
+    {
+      "completed_steps": 3000,
+      "generation": "v2",
+      "masked_preemption_verified": true,
+      "preemption_checkpoint": 189,
+      "restored_from_exact_checkpoint": true,
+      "resume_must": true,
+      "step_log_continuity": true,
+      "test_case": "H4_imitation_only"
+    }
+  ],
+  "existing_production_jobs_modified": false,
+  "gpu_validation": false,
+  "historical_event_logging_preserved": true,
+  "operational_backports": {
+    "original": {
+      "files": {
+        "P2P-AC/p2pac/config.py": {
+          "original_sha256": "2a029fe64d3e1de3385bf366b9d3c545432e28d8e435b1461288f35a9f6bd2be",
+          "patched_sha256": "dc126b0e8de04841192b222053632861e6d332a9f362b091692db2fa0dd22fba"
+        },
+        "P2P-AC/p2pac/runtime/callbacks.py": {
+          "original_sha256": "0a9b10606880fcf2a506de4febc3a3371c87ba96c50ae05bc116cff41ff142b2",
+          "patched_sha256": "6fd2e8164b1816aa35ce8ba99dccaeba6b062293c3c6641ebff9d5a3a97b5d08"
+        }
+      },
+      "historical_event_logging_preserved": true,
+      "patch_sha256": "00d496540c51a070b41731fee850251cc43de20aaccaf5a4415533b247c7e962",
+      "reverse_patch_verification": true,
+      "scientific_revision": "6b77a8a73fa60e8fad6fae80d336b2e6d35291e5"
+    },
+    "v1": {
+      "files": {
+        "P2P-AC/p2pac/config.py": {
+          "original_sha256": "31b0c5dfc0346eb874f7ff8d5498c1128a7dd297917fa370faa7088df8a2c05f",
+          "patched_sha256": "cc31e68b2bb0acf69998beac465297ed62357a5a174cf9700416fdf503aec396"
+        },
+        "P2P-AC/p2pac/runtime/callbacks.py": {
+          "original_sha256": "fbaf4bdb49ee67135d8c1877559ddeaead100d07869305d73bf3149d4498ce6e",
+          "patched_sha256": "12ab89009794008f8e7ba575cc40f899a7233e0fa8b669111c04d7c9d7c86055"
+        }
+      },
+      "historical_event_logging_preserved": true,
+      "patch_sha256": "7dad475a0e46ad75fce9128f9d5f8bef92bc010ca5599d183acf9b4fcc7fb0fc",
+      "reverse_patch_verification": true,
+      "scientific_revision": "ebde20a53addd81572b38d0364578b89ac2da3f7"
+    }
+  },
+  "scientific_revisions": {
+    "original": "6b77a8a73fa60e8fad6fae80d336b2e6d35291e5",
+    "v1": "ebde20a53addd81572b38d0364578b89ac2da3f7",
+    "v2": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf"
+  },
+  "slurm_requeue_validation": false,
+  "status": "cpu_compatibility_verified",
+  "supervisor_revision": "26862c1198b554450fed04a6eb5b92dd8901be7b",
+  "supervisor_sha256": "1aa12674f71fa6792ce83d5be842aef2e445d4badd4df751c0e4ed378043fd56"
+}
