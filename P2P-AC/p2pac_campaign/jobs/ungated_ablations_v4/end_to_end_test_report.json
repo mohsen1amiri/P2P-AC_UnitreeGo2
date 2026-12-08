@@ -1,0 +1,231 @@
+{
+  "actual_label_cutoff_verified": true,
+  "actual_replay_endpoint_verified": true,
+  "all_new_configurations_executed": true,
+  "cooperative_checkpoint_resume_verified": true,
+  "cooperative_recovery": {
+    "completed_steps": 3000,
+    "configuration": "J16",
+    "gradient_diagnostics_after_resume": true,
+    "label_cutoff_preserved": true,
+    "pre_checkpoint_history_identical": true,
+    "preemption_checkpoint_step": 307,
+    "restored_step": 307,
+    "resume_must": true,
+    "step_log_continuity": true
+  },
+  "existing_production_jobs_modified": false,
+  "gpu_runtime_validated": false,
+  "gradient_diagnostics_all_modes_verified": true,
+  "jobs_submitted": false,
+  "kappa10_checkpoint_branching_verified": true,
+  "limitations": [
+    "Scaled kinematic CPU tests, not full Isaac Sim experiments.",
+    "One smoke-test seed per configuration.",
+    "Cooperative checkpoint restoration is not actual Slurm requeue.",
+    "Checkpoint restoration resets the simulated episode."
+  ],
+  "logical_configuration_smoke_tests_passed": 19,
+  "manifest_sha256": "9fffa960d6a1aa97c31d022e65b2a2bd47debd70dadf45a31e405eb70ad34eac",
+  "negative_checkpoint_tests_passed": 3,
+  "negative_tests": [
+    "wrong_seed",
+    "wrong_hybrid_kappa",
+    "wrong_replay_fraction"
+  ],
+  "patch_sha256": "6d9f90b6210fb887c1ef3b9f003c33c6727bb7c557aa247dc0d6d3ba96d290f6",
+  "scientific_base_revision": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf",
+  "slurm_requeue_validated": false,
+  "smoke_test_stages_passed": 20,
+  "smoke_tests": [
+    {
+      "configuration_id": "J3",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J4",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J5",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J6",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 2,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J7",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 10,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J8",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 60,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J9",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 200,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J10",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J11",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J12",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J13",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J14",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J15",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J16",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 30,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J17",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "J18",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 39,
+      "planner_executed_steps": 20,
+      "planner_queries": 400,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "K0",
+      "final_checkpoint_verified": true,
+      "gradient_samples": 19,
+      "kappa0": 10.0,
+      "step_continuity": true,
+      "steps": 200
+    },
+    {
+      "configuration_id": "K1",
+      "final_checkpoint_verified": true,
+      "gradient_samples_after_fork": 20,
+      "mode": "hybrid",
+      "new_steps": 200,
+      "parent_checkpoint_verified": true,
+      "parent_immutable": true,
+      "prefix_history_identical": true,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "K2",
+      "final_checkpoint_verified": true,
+      "gradient_samples_after_fork": 20,
+      "mode": "rl_only",
+      "new_steps": 200,
+      "parent_checkpoint_verified": true,
+      "parent_immutable": true,
+      "prefix_history_identical": true,
+      "step_continuity": true,
+      "steps": 400
+    },
+    {
+      "configuration_id": "K3",
+      "final_checkpoint_verified": true,
+      "gradient_samples_after_fork": 20,
+      "mode": "imitation_only",
+      "new_steps": 200,
+      "parent_checkpoint_verified": true,
+      "parent_immutable": true,
+      "prefix_history_identical": true,
+      "step_continuity": true,
+      "steps": 400
+    }
+  ],
+  "status": "cpu_end_to_end_verified"
+}

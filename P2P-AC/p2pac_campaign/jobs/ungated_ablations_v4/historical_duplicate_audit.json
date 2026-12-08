@@ -1,0 +1,122 @@
+{
+  "excluded_candidates": [
+    {
+      "candidate": "J0",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "gated_v1",
+          "generation": "v1",
+          "variant": "B1_persistent_10"
+        }
+      ],
+      "seed": 0
+    },
+    {
+      "candidate": "J0",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "gated_v1",
+          "generation": "v1",
+          "variant": "B1_persistent_10"
+        }
+      ],
+      "seed": 1
+    },
+    {
+      "candidate": "J0",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "gated_v1",
+          "generation": "v1",
+          "variant": "B1_persistent_10"
+        }
+      ],
+      "seed": 2
+    },
+    {
+      "candidate": "J1",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "main",
+          "generation": "original",
+          "variant": ""
+        }
+      ],
+      "seed": 0
+    },
+    {
+      "candidate": "J1",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "main",
+          "generation": "original",
+          "variant": ""
+        }
+      ],
+      "seed": 1
+    },
+    {
+      "candidate": "J1",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "main",
+          "generation": "original",
+          "variant": ""
+        }
+      ],
+      "seed": 2
+    },
+    {
+      "candidate": "J2",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "ablation",
+          "generation": "original",
+          "variant": "no_imitation"
+        }
+      ],
+      "seed": 0
+    },
+    {
+      "candidate": "J2",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "ablation",
+          "generation": "original",
+          "variant": "no_imitation"
+        }
+      ],
+      "seed": 1
+    },
+    {
+      "candidate": "J2",
+      "decision": "reuse_existing",
+      "exact_matches": [
+        {
+          "experiment": "ablation",
+          "generation": "original",
+          "variant": "no_imitation"
+        }
+      ],
+      "seed": 2
+    }
+  ],
+  "historical_sac_command_rows": 272,
+  "limitations": [
+    "Configuration equivalence is not behavioral equivalence.",
+    "Checkpoint histories are retained in comparisons.",
+    "Operational and diagnostic fields are ignored."
+  ],
+  "manual_cross_revision_review_pending": true,
+  "new_stage_checks": 60,
+  "new_stage_exact_historical_duplicates": 0,
+  "new_stage_internal_duplicates": 0
+}

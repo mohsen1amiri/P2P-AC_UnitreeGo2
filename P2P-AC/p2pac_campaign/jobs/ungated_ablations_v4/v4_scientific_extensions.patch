@@ -1,0 +1,263 @@
+--- a/P2P-AC/p2pac/algos/__init__.py
++++ b/P2P-AC/p2pac/algos/__init__.py
+@@ -34,6 +34,9 @@
+         ),
+         actor_objective=getattr(
+             args, "actor_objective", "hybrid"
++        ),
++        planner_label_until=getattr(
++            args, "planner_label_until", None
+         ),
+         advantage_gate=getattr(args, "advantage_gate", False),
+         gate_tau=getattr(args, "gate_tau", 1.0),
+--- a/P2P-AC/p2pac/algos/buffers.py
++++ b/P2P-AC/p2pac/algos/buffers.py
+@@ -182,8 +182,8 @@
+             raise ValueError("optimize_memory_usage is not supported")
+         if not (0 < planner_capacity < buffer_size):
+             raise ValueError("need 0 < planner_capacity (C_P) < buffer_size (C)")
+-        if not (0.0 <= planner_fraction < 1.0):
+-            raise ValueError("planner_fraction must be in [0, 1)")
++        if not (0.0 <= planner_fraction <= 1.0):
++            raise ValueError("planner_fraction must be in [0, 1]")
+         super().__init__(buffer_size, observation_space, action_space, device, n_envs)
+         self.optimize_memory_usage = False
+         self.handle_timeout_termination = handle_timeout_termination
+@@ -230,6 +230,9 @@
+             batch = self.online.sample(batch_size, env)
+             k_p = 0
+         elif n_o == 0:
++            batch = self.planner.sample(batch_size, env)
++            k_p = batch_size
++        elif self.planner_fraction == 1.0:
+             batch = self.planner.sample(batch_size, env)
+             k_p = batch_size
+         elif self.planner_fraction == 0.0:
+--- a/P2P-AC/p2pac/algos/p2p.py
++++ b/P2P-AC/p2pac/algos/p2p.py
+@@ -33,8 +33,8 @@
+ 
+ def actor_gradient_diagnostics(
+     actor,
+-    rl_loss: th.Tensor,
+-    weighted_imitation_loss: th.Tensor,
++    rl_loss: th.Tensor | None,
++    weighted_imitation_loss: th.Tensor | None,
+     eps: float = 1e-12,
+ ) -> dict[str, float]:
+     """Measure the two actor-gradient components.
+@@ -57,21 +57,19 @@
+             "Actor has no trainable parameters"
+         )
+ 
+-    gr = th.autograd.grad(
+-        rl_loss,
+-        params,
+-        retain_graph=True,
+-        create_graph=False,
+-        allow_unused=True,
+-    )
+-
+-    gi = th.autograd.grad(
+-        weighted_imitation_loss,
+-        params,
+-        retain_graph=True,
+-        create_graph=False,
+-        allow_unused=True,
+-    )
++    def component_gradient(loss):
++        if loss is None:
++            return (None,) * len(params)
++        return th.autograd.grad(
++            loss,
++            params,
++            retain_graph=True,
++            create_graph=False,
++            allow_unused=True,
++        )
++
++    gr = component_gradient(rl_loss)
++    gi = component_gradient(weighted_imitation_loss)
+ 
+     # Accumulate in float64 for numerical robustness.
+     # An unused parameter contributes a zero gradient.
+@@ -137,7 +135,12 @@
+             "grad_rl_norm": nr,
+             "grad_imitation_weighted_norm": ni,
+             "grad_imitation_to_rl_ratio": (
+-                ni / (nr + eps)
++                ni / (nr + eps) if nr > 0.0
++                else float("nan")
++            ),
++            "grad_ratio_defined": float(nr > 0.0),
++            "grad_cosine_defined": float(
++                nr > 0.0 and ni > 0.0
+             ),
+             "grad_cosine_similarity": cosine,
+             "grad_dot_product": dot,
+@@ -388,7 +391,7 @@
+ 
+         losses = []
+ 
+-        for _ in range(gradient_steps):
++        for gradient_step in range(gradient_steps):
+ 
+             data = self.replay_buffer.sample(
+                 batch_size,
+@@ -420,6 +423,18 @@
+             if not bool(th.isfinite(imitation).item()):
+                 raise FloatingPointError(
+                     "Non-finite imitation-only loss"
++                )
++
++            diag_every = getattr(
++                self.p2p, "grad_diag_every", 0
++            )
++            actor_update = self._n_updates + gradient_step + 1
++
++            if diag_every > 0 and actor_update % diag_every == 0:
++                self.learner_stats.add(
++                    **actor_gradient_diagnostics(
++                        self.actor, None, imitation
++                    )
+                 )
+ 
+             self.actor.optimizer.zero_grad(
+@@ -550,6 +565,8 @@
+ 
+             # ---- P2P-AC imitation term, Eq. (20): kappa_t * E[iota * l(s, u^dagger)] ------------------
+             extra: dict[str, float] = {}
++            rl_component = actor_loss
++            il_component = None
+             if kappa > 0.0 and isinstance(replay_data, AnnotatedSamples) and float(replay_data.planner_mask.sum()) > 0:
+                 pre, _, _ = self.actor.get_action_dist_params(replay_data.observations)   # xi_theta(s)
+                 ell = self._imitation_loss(replay_data, pre, actions_pi)
+@@ -599,30 +616,25 @@
+                         extra["advantage_gate_mean"] = 1.0
+                         extra["effective_imitation_weight"] = kappa
+ 
+-                diag_every = getattr(
+-                    self.p2p, "grad_diag_every", 0
+-                )
+-
+-                actor_update = (
+-                    self._n_updates + gradient_step + 1
+-                )
+-
+-                if (
+-                    diag_every > 0
+-                    and actor_update % diag_every == 0
+-                ):
+-                    extra.update(
+-                        actor_gradient_diagnostics(
+-                            self.actor,
+-                            actor_loss,
+-                            kappa * imitation,
+-                        )
+-                    )
+-
+-                actor_loss = actor_loss + kappa * imitation
++                il_component = kappa * imitation
++                actor_loss = actor_loss + il_component
+                 extra["imitation_loss"] = float(imitation.item())
+                 extra["imitation_loss_on_labelled"] = float((ell * mask).sum().item() / max(float(mask.sum().item()), 1.0))
+                 extra["logit_abs_mean"] = float(pre.detach().abs().mean().item())
++
++            diag_every = getattr(
++                self.p2p, "grad_diag_every", 0
++            )
++            actor_update = self._n_updates + gradient_step + 1
++
++            if diag_every > 0 and actor_update % diag_every == 0:
++                extra.update(
++                    actor_gradient_diagnostics(
++                        self.actor,
++                        rl_component,
++                        il_component,
++                    )
++                )
+ 
+             self.actor.optimizer.zero_grad()
+             actor_loss.backward()
+--- a/P2P-AC/p2pac/algos/schedule.py
++++ b/P2P-AC/p2pac/algos/schedule.py
+@@ -45,6 +45,7 @@
+ 
+     actor_objective: str = "hybrid"
+     grad_diag_every: int = 0
++    planner_label_until: int | None = None
+ 
+     def __post_init__(self) -> None:
+ 
+@@ -122,7 +123,11 @@
+ 
+     def queries_planner(self, t: int) -> bool:
+         """The planner is queried only while its action is executed or used as an imitation target."""
+-        return self.executes_planner(t) or self.kappa(t) > 0.0
++        cutoff = getattr(self, "planner_label_until", None)
++        return self.executes_planner(t) or (
++            self.kappa(t) > 0.0
++            and (cutoff is None or t < cutoff)
++        )
+ 
+     def routes_to_planner_buffer(self, t: int) -> bool:
+         """Store transitions in the protected buffer only when REAP executes the action."""
+--- a/P2P-AC/p2pac/config.py
++++ b/P2P-AC/p2pac/config.py
+@@ -180,6 +180,8 @@
+        "Persistent advantage-gated actor-critic imitation.", "bool"),
+     _O("persistent_imitation", False, "P2P-AC",
+        "Maintain imitation without requiring an advantage gate.", "bool"),
++    _O("planner_label_until", None, "P2P-AC",
++       "Exclusive environment-step cutoff for fresh planner labels.", int),
+     _O("grad_diag_every", 0, "P2P-AC",
+        "Measure RL and weighted imitation gradients "
+        "every N actor updates; zero disables diagnostics.",
+@@ -428,6 +430,18 @@
+                 "and allow_config_change"
+             )
+ 
++    if c.planner_label_until is not None:
++        if not (
++            c.method == "p2p"
++            and c.algo == "sac"
++            and c.persistent_imitation
++            and not c.advantage_gate
++            and c.actor_objective == "hybrid"
++            and c.execute_planner
++            and 0 < c.kappa0 < float("inf")
++            and c.t_p <= c.planner_label_until < c.total_steps
++        ):
++            errors.append("Invalid planner label cutoff")
+     if c.actor_objective == "imitation_only":
+         if c.method != "p2p" or c.algo != "sac":
+             errors.append(
+--- a/P2P-AC/p2pac/runtime/forking.py
++++ b/P2P-AC/p2pac/runtime/forking.py
+@@ -61,7 +61,7 @@
+         != "hybrid"
+         or parent_cfg.get("advantage_gate", False)
+         or not parent_cfg.get("persistent_imitation", False)
+-        or parent_cfg.get("kappa0") != 1.0
++        or parent_cfg.get("kappa0") not in (1.0, 10.0)
+         or parent_cfg.get("fork_from") is not None
+         or not parent_cfg.get("execute_planner", False)
+         or parent_cfg.get("t_d") != 0
+@@ -69,7 +69,7 @@
+     ):
+         raise RuntimeError(
+             "Parent must be a fresh hybrid ungated "
+-            "persistent P2P-SAC run with kappa0=1"
++            "persistent P2P-SAC run with kappa0=1 or 10"
+         )
+ 
+     # Classify the requested scientific intervention.
+@@ -94,7 +94,7 @@
+ 
+     elif (
+         cfg.actor_objective == "hybrid"
+-        and cfg.kappa0 == 1.0
++        and cfg.kappa0 == parent_cfg["kappa0"]
+         and cfg.persistent_imitation
+         and not cfg.advantage_gate
+         and cfg.execute_planner

@@ -1,0 +1,37 @@
+{
+  "algorithm": "sac",
+  "all_new_stages_instrumented": true,
+  "base_scientific_revision": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf",
+  "campaign": "ungated_ablations_v4",
+  "configurations": 19,
+  "exact_config_duplicate_checks_passed": true,
+  "existing_campaign_runs": 364,
+  "existing_jobs_modified": false,
+  "existing_training_interactions": 1814000000,
+  "expanded_campaign_runs": 421,
+  "expanded_training_interactions": 2093000000,
+  "file_sha256": {
+    "historical_duplicate_audit.json": "2fa20c93072969071ff9e4adcead08af06182dea101ae2311fd9574cd71a7a12",
+    "patch_inventory.json": "3f0d3886675713bff58d12f77e84f9e0e67166412f5c24d80e5038ed24db0a79",
+    "run_manifest.json": "9fffa960d6a1aa97c31d022e65b2a2bd47debd70dadf45a31e405eb70ad34eac",
+    "training_J.txt": "2fdb8c51aa84a21685d68e7e8df84fd0c1a0476df6d4ad221282fded310f178e",
+    "training_K_continuations.txt": "9c54f22300a29f4ce9143768e6e167a471f2e26462d80fd3e54512b4ce3c624c",
+    "training_K_prefix.txt": "4e2f6fc4faf190911bd0f4fa16bd18b8362df9893500203ebda21637624e5b8e",
+    "v4_scientific_extensions.patch": "6d9f90b6210fb887c1ef3b9f003c33c6727bb7c557aa247dc0d6d3ba96d290f6"
+  },
+  "gpu_runtime_validated": false,
+  "gradient_diagnostic_interval": 1000,
+  "jobs_submitted": false,
+  "logical_runs": 57,
+  "parent_operational_revision": "a6eff374f7b7c8bc32d77cb9cc6550e9de20a53a",
+  "reference_configuration": "B1",
+  "scientific_extensions_runtime_tested": false,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "status": "generated_requires_runtime_validation",
+  "training_interactions": 279000000,
+  "training_stages": 60
+}

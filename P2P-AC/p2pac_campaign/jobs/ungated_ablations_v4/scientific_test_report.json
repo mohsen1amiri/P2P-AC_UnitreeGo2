@@ -1,0 +1,36 @@
+{
+  "actual_kinematic_training_validated": false,
+  "actual_sac_optimization_noninterference": {
+    "hybrid": true,
+    "hybrid_without_labels": true,
+    "il_only": true,
+    "rl_only": true
+  },
+  "campaign_manifest_sha256": "9fffa960d6a1aa97c31d022e65b2a2bd47debd70dadf45a31e405eb70ad34eac",
+  "existing_production_jobs_modified": false,
+  "gpu_runtime_validated": false,
+  "gradient_geometry_verified": true,
+  "jobs_submitted": false,
+  "kappa10_checkpoint_branching_validated": false,
+  "label_cutoff_schedule_verified": true,
+  "new_scientific_tests_passed": true,
+  "optimizer_state_equality_verified": true,
+  "parameter_gradient_equality_verified": true,
+  "patched_files_verified": 6,
+  "regression_test_files": [
+    "tests/test_gradient_diagnostics.py",
+    "tests/test_imitation_only.py",
+    "tests/test_buffers_schedule_losses.py",
+    "tests/test_persistent_guidance.py",
+    "tests/test_algorithm_equivalence.py"
+  ],
+  "replay_fraction_endpoints_verified": true,
+  "reverse_patch_byte_exact": true,
+  "rng_state_equality_verified": true,
+  "scientific_base_revision": "90fcf596b5d79861ebf713f332d52d8fcc5c5caf",
+  "scientific_patch_sha256": "6d9f90b6210fb887c1ef3b9f003c33c6727bb7c557aa247dc0d6d3ba96d290f6",
+  "selected_regression_tests_passed": true,
+  "status": "scientific_unit_tests_passed",
+  "test_file_sha256": "4a8258802f7423465339819e1631e5de946ee1705071ed371d68a910a1146eb7",
+  "undefined_gradient_metrics_verified": true
+}

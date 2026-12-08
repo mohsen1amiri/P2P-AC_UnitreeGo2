@@ -1,0 +1,278 @@
+[
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array": "0-5%2",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_sindri_independent.sbatch",
+    "batch_sha256": "eaa5c53b08f4c99c21a0df9b6c375d45f500b5453423c13feea8edae5796c9ad",
+    "command_sha256": "b66748d387f085ea9af0233f0fcc26d42bd2b3ca7f1f9e534977c73bf1418156",
+    "dependency": null,
+    "groups": 6,
+    "learners": 18,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_000",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J13_sac_budget_1ms/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J14_sac_budget_5ms/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J15_sac_budget_15ms/seed_2"
+        ]
+      },
+      {
+        "array_task": 1,
+        "group_id": "V4_003",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J3_sac_single_buffer/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J7_sac_tp_50k/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J11_sac_replay_025/seed_2"
+        ]
+      },
+      {
+        "array_task": 2,
+        "group_id": "V4_006",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J6_sac_tp_10k/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J10_sac_kappa_20/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J17_sac_kappa_1_uninterrupted/seed_2"
+        ]
+      },
+      {
+        "array_task": 3,
+        "group_id": "V4_009",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J9_sac_tp_1m/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J16_sac_finite_labels_persistent_loss/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J4_sac_action_imitation/seed_2"
+        ]
+      },
+      {
+        "array_task": 4,
+        "group_id": "V4_012",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J12_sac_replay_075/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J3_sac_single_buffer/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J7_sac_tp_50k/seed_2"
+        ]
+      },
+      {
+        "array_task": 5,
+        "group_id": "V4_014",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J9_sac_tp_1m/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J17_sac_kappa_1_uninterrupted/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J5_sac_replay_0/seed_1"
+        ]
+      }
+    ],
+    "name": "training_sindri_independent",
+    "owner": "sindri",
+    "phase": "independent",
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array": "0-0%1",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_sindri_prefix.sbatch",
+    "batch_sha256": "b84cde8274ceab48aef0b70688e36f917fe523bd676e1835a5ab5b525599995e",
+    "command_sha256": "4e2f6fc4faf190911bd0f4fa16bd18b8362df9893500203ebda21637624e5b8e",
+    "dependency": null,
+    "groups": 1,
+    "learners": 3,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_016",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__K0_sac_shared_hybrid_prefix/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__K0_sac_shared_hybrid_prefix/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__K0_sac_shared_hybrid_prefix/seed_2"
+        ]
+      }
+    ],
+    "name": "training_sindri_prefix",
+    "owner": "sindri",
+    "phase": "prefix",
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-292-gpu",
+    "array": "0-2%2",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_sindri_continuation.sbatch",
+    "batch_sha256": "b0c037df765c18c8d589b4d5382d465d2b7cffb82fa09a4c9a3d68b8ada41c43",
+    "command_sha256": "74dc3ea58c02059fc0781f4fdaaa68a1a9ebf785102676dff40af2f38598462e",
+    "dependency": "afterok:prefix",
+    "groups": 3,
+    "learners": 9,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_017",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__K1_sac_hybrid_continuation/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__K2_sac_rl_only_continuation/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__K3_sac_il_only_continuation/seed_0"
+        ]
+      },
+      {
+        "array_task": 1,
+        "group_id": "V4_018",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__K2_sac_rl_only_continuation/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__K3_sac_il_only_continuation/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__K1_sac_hybrid_continuation/seed_1"
+        ]
+      },
+      {
+        "array_task": 2,
+        "group_id": "V4_019",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__K3_sac_il_only_continuation/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__K1_sac_hybrid_continuation/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__K2_sac_rl_only_continuation/seed_2"
+        ]
+      }
+    ],
+    "name": "training_sindri_continuation",
+    "owner": "sindri",
+    "phase": "continuation",
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  },
+  {
+    "account": "naiss2026-3-607-gpu",
+    "array": "0-5%2",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_venktesh_independent.sbatch",
+    "batch_sha256": "2f27d5f8d71396d01c5cc782294d19f43d96552654d27be59847c65c49097611",
+    "command_sha256": "2979fc5166cc32beef52644f9f05c672d24dccd049b253c6e7f0bc46642fbb64",
+    "dependency": null,
+    "groups": 6,
+    "learners": 18,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_001",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J14_sac_budget_5ms/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J15_sac_budget_15ms/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J13_sac_budget_1ms/seed_1"
+        ]
+      },
+      {
+        "array_task": 1,
+        "group_id": "V4_004",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J8_sac_tp_300k/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J12_sac_replay_075/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J4_sac_action_imitation/seed_0"
+        ]
+      },
+      {
+        "array_task": 2,
+        "group_id": "V4_007",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J11_sac_replay_025/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J18_sac_replay_100/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J7_sac_tp_50k/seed_0"
+        ]
+      },
+      {
+        "array_task": 3,
+        "group_id": "V4_010",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J17_sac_kappa_1_uninterrupted/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J5_sac_replay_0/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J10_sac_kappa_20/seed_0"
+        ]
+      },
+      {
+        "array_task": 4,
+        "group_id": "V4_013",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J4_sac_action_imitation/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J8_sac_tp_300k/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J16_sac_finite_labels_persistent_loss/seed_0"
+        ]
+      },
+      {
+        "array_task": 5,
+        "group_id": "V4_015",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J18_sac_replay_100/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J6_sac_tp_10k/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J10_sac_kappa_20/seed_2"
+        ]
+      }
+    ],
+    "name": "training_venktesh_independent",
+    "owner": "venktesh",
+    "phase": "independent",
+    "worktree": "/nobackup/proj/disk/naiss2026-3-292/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  },
+  {
+    "account": "naiss2025-22-1763-gpu",
+    "array": "0-1%2",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_mohsen_independent.sbatch",
+    "batch_sha256": "84f151a4cba30089e69f7b2ea10afe7b67d19983c61a5f4e466958cc167c4336",
+    "command_sha256": "6088d18ad03f56f976da9c684a807d76bcf2a03796ebf932fcff4f34f57ed510",
+    "dependency": null,
+    "groups": 2,
+    "learners": 6,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_005",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J16_sac_finite_labels_persistent_loss/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J5_sac_replay_0/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J9_sac_tp_1m/seed_1"
+        ]
+      },
+      {
+        "array_task": 1,
+        "group_id": "V4_011",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J6_sac_tp_10k/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J11_sac_replay_025/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J18_sac_replay_100/seed_1"
+        ]
+      }
+    ],
+    "name": "training_mohsen_independent",
+    "owner": "mohsen",
+    "phase": "independent",
+    "worktree": "/nobackup/proj/disk/naiss2024-22-1645/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  },
+  {
+    "account": "naiss2026-4-2061-gpu",
+    "array": "0-1%2",
+    "batch_file": "p2pac_campaign/jobs/ungated_ablations_v4/launch/training_alireza_independent.sbatch",
+    "batch_sha256": "052c6cd5c8b75c5f34b1c8413582baf928a640ec565752ebdb64341b2b5e0fcb",
+    "command_sha256": "a5c3f050a6b29b959375e4a4742b2d8202d0d0aca8e5dce299eed55830790bcf",
+    "dependency": null,
+    "groups": 2,
+    "learners": 6,
+    "mapping": [
+      {
+        "array_task": 0,
+        "group_id": "V4_002",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J15_sac_budget_15ms/seed_1",
+          "runs/ungated_ablations_v4/p2p-sac__J13_sac_budget_1ms/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J14_sac_budget_5ms/seed_0"
+        ]
+      },
+      {
+        "array_task": 1,
+        "group_id": "V4_008",
+        "learners": [
+          "runs/ungated_ablations_v4/p2p-sac__J3_sac_single_buffer/seed_2",
+          "runs/ungated_ablations_v4/p2p-sac__J8_sac_tp_300k/seed_0",
+          "runs/ungated_ablations_v4/p2p-sac__J12_sac_replay_075/seed_1"
+        ]
+      }
+    ],
+    "name": "training_alireza_independent",
+    "owner": "alireza",
+    "phase": "independent",
+    "worktree": "/nobackup/proj/disk/naiss2026-4-2061/personal/mohsena/P2P-AC_ungated_ablations_v4/P2P-AC"
+  }
+]

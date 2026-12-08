@@ -1,0 +1,26 @@
+{
+  "P2P-AC/p2pac/algos/__init__.py": {
+    "original_sha256": "7339bdba2c24ee73c6e4eebf99eb10e69dc4ddbc649f7c6865f837c9156a8685",
+    "patched_sha256": "888fe8148a082207d9517c39b06991de2439dd3eb86d4c73347a877575b379b0"
+  },
+  "P2P-AC/p2pac/algos/buffers.py": {
+    "original_sha256": "e7342fddea74ef7f46f24f0f82521934e9341b24d34cd05c7a7c112392947a6b",
+    "patched_sha256": "8d8409dfaae63637cd4635f06d4ab677d098387502723e015dff862ee7f05da6"
+  },
+  "P2P-AC/p2pac/algos/p2p.py": {
+    "original_sha256": "313cab42e387334e4907f6d2fd39e370d2c3f3be24f9dfa6cc1b060146eee433",
+    "patched_sha256": "6bcb35d5d750e4c259fb683973bab26e936c0cb717469512b52dd139661c7302"
+  },
+  "P2P-AC/p2pac/algos/schedule.py": {
+    "original_sha256": "716ce88d9802489c33560f75071d56e786f26d6c0e928e02b9a0cbf270cff2ef",
+    "patched_sha256": "e519442217972b6e2c284487ea9a029bae3eaed3429ec1b77332ced484cbca30"
+  },
+  "P2P-AC/p2pac/config.py": {
+    "original_sha256": "78b1c0bd640a8109b01b48e3013b2fb7f955b1ccfb7189a37602a1ca9cb21af7",
+    "patched_sha256": "9edcbca77118fb5b8455d8a816cb121c1f2e285ee962c9d3bb00f62f6063ff54"
+  },
+  "P2P-AC/p2pac/runtime/forking.py": {
+    "original_sha256": "92b24f64a136481294e966b8deb83ce98ffe14511d659aa846b61d37e6ab5af9",
+    "patched_sha256": "d009d7c52409a91324083b893af0e75a8cbb088577f4630a99909de8ad66f6a6"
+  }
+}
